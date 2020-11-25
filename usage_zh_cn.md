@@ -1,21 +1,23 @@
-# Introduction
+# 歡迎 簡介！
 
 **Welcome to librime-lua**
 
-This page would teach you how to compose a lua script for librime
+在這一頁中，將會告訴你如何為librime實作一個lua script
 
-## Export Lua function to librime 
+## 輸出你編寫的Lua Function 給 Librime-lua
 
-### Create rime.lua
----
-Please Create Rime.lua at `PATH_TO_RIME_USER_DATA_DIR/rime.lua`
-This is the only entry for librime to access lua component, All function in `rime.lua` would exposed to librime.
-
+### 創建Rime.lua
 ---
 
-### Import function to rime.lua
+請在此處創建 Rime.lua 文件 `PATH_TO_RIME_USER_DATA_DIR/rime.lua`
 
-***rime.lua*** *All lua function Example are in `librime-lua-src/example`*
+這會是librime訪問你的lua組件的唯一入口，所有在`rime.lua`中定義的function會暴露給librime.
+
+---
+
+### 給 rime.lua 導入你編寫的lua function!
+
+***rime.lua*** *已實作的lua function都位於 `librime-lua-src/example` 供參考*
 
 ```lua
 -- translators:
@@ -48,7 +50,7 @@ This is the only entry for librime to access lua component, All function in `rim
 	reverse_lookup_filter = require("reverse")
 ```
 
-### Bind lua Function to rime schema
+### 將Lua Function 綁定至Rime組件上
 
 在 Rime schema 裏面寫上以下配置
 
@@ -67,4 +69,4 @@ engine:
 
 # 欲知曉更多有關Librime-lua 組件的信息？
 
-> 去看[API頁面](/api)來了解更多吧！
+> 去看[API頁面](/wiki/api)來了解更多吧！
