@@ -7,11 +7,11 @@
 *Pasted code is code of C++ source I don't understand*
 
 > You can call Functions of Component globally like `Functions()`
-
+> 
 > Call Methods of Component like `ComponentObject:method()`
-
+>
 > Getters means properties can be accessed like `Component.property`
-
+>
 > Setters means properties can be access like `Component.property = value`
 
 ## Example
@@ -94,11 +94,11 @@ return {init = init, func = filter, fini = nil}
 ## init
 
 > `init(env)` would be called when Initializing. 
-
+>
 > `env` is the global variable of librime-Lua containing the librime environment, which has the following properties.
-
+>
 > `env.engine` type of *engine* and `env.name_space` type of *string*
-
+>
 > You could bind variables to env and use it in your module.
 
 ```lua
@@ -115,13 +115,13 @@ return {init = ModuleInit}
 ## func
 
 > `func` would be called when rime is attempting to call the module.
-
+>
 > Which parameters would be passed depending on which rime component bind with the Lua module.
-
+>
 > If Module bind with Translator. `func(input, Segment, env)` Would be called by `Translator::Query`. tips: `input` is type of `string`
-
+>
 > If Module bind with Filter. `func(Translation, env)` would be called `Filter::apply`
-
+>
 > If Module bind with Processor. `func(KeyEvent, env)` would be called by `Processor::ProcessKeyEvent`
 
 
@@ -167,27 +167,29 @@ return {init = ModuleInit}
 > > ##### get() : {DictEntry}
 > > > Returns array of `DictEntry` in `CommitEntry`
 ### Memory
-  
+ 
 > #### Introduction
-
+>
 > > A compoent that could access to `Dictionary` and `UserDictionary`
-
+> >
 > #### Functions
-
+>
 > > ##### Memory(Engine, Schema) : Memory
-
+> >
 > > > Returns the Instance of *Memory*
-
+> > >
 > > > Instance a `Memory` Object with given `Engine` and `Scehma`
-
+> > >
 > > ##### CustomMemory(Engine, schema_id="", namespace="translator") : Memory
-
+> >
 > > > Returns the Instance of *Memory*
-
+> > >
 > > > Instance a `Memory` Object with given `Engine` (running Engine), a `scheme_id`, and `namespace`
-
+> > >
 > > > `scheme_id` were defined on input method schema
 
+> 
+***
 *cangjie5.schema.yaml*
 
 ```yaml
@@ -224,23 +226,23 @@ translator:
 > #### Methods
 
 > > ##### dictLookup(input : string, isExpand : boolean) : boolean
-
+> >
 > > > Returns *true* if Lookup success.
-
+> > >
 > > > The results are stored in `DicionaryIterator` inside `Memory`.
-
+> > >
 > > > If `isExpand` were true, it would expand your `input` as a prefix. For example, the input is "hq", all results with the prefix "hq" in code  would be output.
-
+> > >
 > > ##### userLookup(input : string, isExpand : boolean) : boolean
-
+> >
 > > > Returns *true* if Lookup success.
-
+> > >
 > > > The results are stored in `UserDicionaryIterator` inside `Memory`.
-
+> > >
 > > > If `isExpand` were true, it would expand your `input` as a prefix. For example, the input is "hq", all results with the prefix "hq" in code  would be output.
-
+> >
 > > ##### iter_dict()
-
+> >
 > > > Returns a Lua Iterator Of `Dictionary` Lookup Results which iterates a dictEntry.
 ```lua
 for entry in mem:iter_dict()
@@ -249,7 +251,7 @@ for entry in mem:iter_dict()
 end
 ```
 > > ##### iter_user() 
-
+> >
 > > > Returns a Lua Iterator Of `UserDictionary` Lookup Results which iterates a dictEntry.
 
 ```lua
@@ -260,19 +262,19 @@ end
 ```
 
 > > ##### memorize(function(CommitEntry))
-
+> >
 > > > To bind a lua_Function to `Memory::memorize` The Function would be called after commit, passing `CommitEntry` (contains committed `dictEntry`) to it.
-
+> > >
 > > > You could use CommitEntry to manage User_Dict
-
+> > >
 > > ##### updateUserdict(DictEntry, commits : number, new_entry_prefix : string)
-
+> >
 > > > Update `UserDictionary` with specific `DictEntry`
-
+> > >
 > > > If `commits` < 0 this entry would be marked as deleted.
-
+> > >
 > > > If `commits` > 0 then increasing the frequency of this entry committed.
-
+> > >
 > > > `new_entry_prefix` would become the code prefix of this entry  
 
 ### Segment
@@ -325,7 +327,7 @@ bool Segment::Reopen(size_t caret_pos) {
 > > ##### menu : Menu
 > > ##### selected_index : number
 > > ##### prompt : string
-
+> >
 > #### Setters
 > > ##### status : string
 > > ##### start : number
@@ -572,6 +574,7 @@ bool Context::DeleteInput(size_t len) {
 }
 
 ```
+
 > > ##### clear()
 > > ##### select(index : number) : boolean
 > > ##### confirm_current_selection() : boolean
@@ -597,93 +600,5 @@ void Context::ClearTransientOptions() {
   auto prop = properties_.lower_bound("_");
   while (prop != properties_.end() &&
          !prop->first.empty() && prop->first[0] == '_') {
-    properties_.erase(prop++);
-  }
-}
-```
+    
 
-> #### Getters
-> > ##### composition : Composition
-> > ##### input : string
-> > ##### caret_pos : number
-> > ##### commit_notifier : Notifier
-> > ##### select_notifier : Notifier
-> > ##### update_notifier : Notifier
-> > ##### delete_notifier : Notifier
-> > ##### option_update_notifier : Notifier
-> > ##### property_update_notifier : Notifier
-> > ##### unhandled_key_notifier : Notifier
-> #### Setters
-> > ##### composition : Composition
-> > ##### input : string
-> > ##### caret_pos : number
-### Preedit
-> #### Getters
-> > ##### text : string
-> > ##### caret_pos : number
-> > ##### sel_start : number
-> > ##### sel_end : number
-> #### Setters
-> > ##### text : string
-> > ##### caret_pos : number
-> > ##### sel_start : number
-> > ##### sel_end : number
-### Composition
-> Extends `Segmentation`
-> #### Methods
-> > ##### empty() : boolean
-> > ##### back() : Composition
-> > ##### pop_back() : bool
-> > ##### push_back(Segmentation)
-> > ##### has_finished_composition() : bool
-> > ##### get_prompt() : string
-### Schema
-> #### Functions
-> > ##### Schema(schema_id : string) : Schema
-> #### Getters
-> > ##### schema_id : string
-> > ##### schema_name : string
-> > ##### config : Config
-> > ##### page_size : number 
-> > ##### select_keys : string
-> #### Setters
-> > ##### config : Config
-> > ##### select_keys : string
-### Config
-> #### Methods
-> > ##### load_from_file(file_name : string) : boolean
-> > ##### save_to_file(file_name : string) : boolean
-> > ##### is_null(path : string) : boolean
-> > ##### is_value(path : string) : boolean
-> > ##### is_list(path : string) : boolean
-> > ##### is_map(path : string) : boolean
-> > ##### get_bool(path : string) : boolean
-> > ##### get_int(path : string) : number
-> > ##### get_double(path : string) : number
-> > ##### get_string(path : string) : string
-> > ##### get_list_size(path : string) : number
-> > ##### set_bool(path : string, value : bool) : bool 
-> > ##### set_int(path : string, value : number) : boolean
-> > ##### set_double(path : string, value : number) : boolean
-> > ##### set_string(path : string, value : string) : boolean
-### Connection
-> #### Methods
-> > ##### disconnect()
-### Notifier
-> #### Methods
-> > ##### connect(Notifier, Context) : Connection
-### OptionUpdateNotifier
-> #### Methods
-> > ##### connect(OptionUpdateNotifier, string): Connection
-### PropertyUpdateNotifier
-> #### Methods
-> > ##### connect(PropertyUpdateNotifier, string): Connection
-### KeyEventNotifer
-> #### Methods
-> > ##### connect(KeyEventNotifer, KeyEvent) : Connection
-### Log
-> Use `Log` to logging your lua function.
-> #### Functions
-> > ##### info(string)
-> > ##### warning(string)
-> > ##### error(string)
