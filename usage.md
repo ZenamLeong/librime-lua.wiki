@@ -2,20 +2,20 @@
 
 **Welcome to librime-lua**
 
-This page would teach you how to compose a lua script for librime
+This page would teach you how to compose your lua script for librime.
 
-## Export Lua function to librime 
+## Export Your Lua function to librime 
 
 ### Create rime.lua
 ---
 Please Create Rime.lua at `PATH_TO_RIME_USER_DATA_DIR/rime.lua`
-This is the only entry for librime to access lua component, All function in `rime.lua` would exposed to librime.
+This is the only entry for librime to access lua funtions, All function in `rime.lua` would exposed to librime.
 
 ---
 
-### Import function to rime.lua
+### Import your function to rime.lua
 
-***rime.lua*** *All lua function Example are in `librime-lua-src/example`*
+***rime.lua*** *You could check out all Lua Functions examples in `librime-lua-src/example`*
 
 ```lua
 -- translators:
@@ -48,7 +48,7 @@ This is the only entry for librime to access lua component, All function in `rim
 	reverse_lookup_filter = require("reverse")
 ```
 
-### Bind lua Function to rime schema
+### Bind your Lua Function to rime schema
 
 Write something below on Rime schema
 
@@ -63,7 +63,7 @@ engine:
 
 ```
 
-Then Rime Engine would able to call lua Function.
+Then Rime Engine would able to call your lua Function.
 
 # Introducing built-in librime-lua Component!
 
