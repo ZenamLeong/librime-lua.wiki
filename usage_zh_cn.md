@@ -69,4 +69,4 @@ engine:
 
 # 欲知曉更多有關Librime-lua 組件的信息？
 
-> 去看[API頁面](/wiki/api)來了解更多吧！
+> 去看[API頁面](https://github.com/ZenamLeong/librime-lua/wiki/api)來了解更多吧！
