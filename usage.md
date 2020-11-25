@@ -67,4 +67,4 @@ Then Rime Engine would able to call your lua Function.
 
 # Introducing built-in librime-lua Component!
 
-> Check out **API** page for more details!
+> Check out [API](/wiki/api) page for more details!
